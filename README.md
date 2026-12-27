@@ -18,13 +18,15 @@
 
 ## 📌 Project Overview
 
-**CampusConnect** is a frontend academic information portal created for a BS Computer Science frontend web development assignment. It demonstrates modern React.js patterns, ES6+ JavaScript, client-side routing, external REST API integration, and `localStorage` persistence—without requiring a backend server or database.
+**CampusConnect** is a frontend academic information portal created for a BS Computer Science frontend web development assignment. Inspired by modern university student portals, it brings together semester course tracking, assignment deadline management, monthly study scheduling, and live textbook discovery in one cohesive, distraction-free workspace.
 
-### Key Highlights
-- **5 Complete Pages + 404 Fallback**: Dashboard (`/`), Courses (`/courses`), Assignments (`/assignments`), Study Planner (`/planner`), and Academic Resources (`/resources`).
-- **State-Driven Analytics**: Dashboard KPIs and the circular Sample Academic Score / Sample GPA ring update automatically as courses, assignments, and study sessions change.
-- **100% Frontend Persistence**: Custom `useLocalStorage` hook saves courses, assignments, study sessions, reading list, personal to-dos, and compact/comfort view preferences.
-- **Live Open Library Integration**: Searches real books via `fetch()` + `useEffect()` with loading, error, empty, and missing-cover fallback states.
+Instead of relying on a backend server or external database, CampusConnect manages all application state on the client side using the **React Context API** and persists every change automatically in **`window.localStorage`**. On first launch, the portal seeds realistic sample data for a Computer Science student; any courses, assignments, study sessions, to-dos, or saved books you add or modify are immediately reflected across the dashboard and preserved across browser refreshes.
+
+### Design & Engineering Highlights
+- **5 Complete Pages + 404 Fallback**: Dashboard (`/`), Courses (`/courses`), Assignments (`/assignments`), Study Planner (`/planner`), and Academic Resources (`/resources`), with a Vercel SPA rewrite (`vercel.json`) so direct route refreshes always resolve cleanly.
+- **State-Driven Analytics**: Dashboard KPIs, overdue/today notification alerts in the top navbar, and the circular Sample Academic Score / Sample GPA ring recalculate automatically from live application state.
+- **Modern Academic UI & Responsive Layout**: Fixed vertical sidebar with active-route highlighting and a Comfort/Compact view toggle on desktop, adapting smoothly to a compact tablet sidebar and a collapsible drawer on mobile.
+- **Live Open Library Integration**: Searches real books via `fetch()` + `useEffect()` with `AbortController` cleanup, loading spinner, error banner, empty state, and missing-cover fallback.
 
 ---
 
